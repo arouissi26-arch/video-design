@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
-import {C, F} from '../theme';
+import {alpha, C, F} from '../theme';
 import {Camera, camApply, camFocus, nscale, Phone, PhoneLayout, Slice, toScene} from '../components/Phone';
 import {camSeq, ID} from '../components/camSeq';
 import {Cursor, cursorPath, magnet} from '../components/Cursor';
@@ -106,7 +106,7 @@ export const Prompt: React.FC = () => {
                     right: 0,
                     top: scanY - 990 - 160,
                     height: 160,
-                    background: 'linear-gradient(180deg, rgba(212,255,58,0) 0%, rgba(212,255,58,0.10) 70%, rgba(212,255,58,0.38) 100%)',
+                    background: `linear-gradient(180deg, ${alpha(C.acento, 0)} 0%, ${alpha(C.acento, 0.12)} 70%, ${alpha(C.acento, 0.42)} 100%)`,
                     mixBlendMode: 'screen',
                   }}
                 />
@@ -117,8 +117,8 @@ export const Prompt: React.FC = () => {
                     right: 0,
                     top: scanY - 990 - 2,
                     height: 4,
-                    background: C.lima,
-                    boxShadow: `0 0 24px 6px ${C.lima}`,
+                    background: C.acento,
+                    boxShadow: `0 0 24px 6px ${C.acento}`,
                   }}
                 />
               </div>
@@ -135,7 +135,7 @@ export const Prompt: React.FC = () => {
                     top: c.y + 26,
                     height: 4,
                     width: 860 * t,
-                    background: C.lima,
+                    background: C.acento,
                     opacity: 0.85 * tw(f, [146, 156], [1, 0]),
                   }}
                 />
@@ -178,25 +178,25 @@ export const Prompt: React.FC = () => {
 
       {/* columna derecha */}
       <div style={{position: 'absolute', left: 1210, top: 170, width: 660, opacity: tw(f, [146, 158], [1, 0])}}>
-        <Label delay={8} size={22} color={C.lima}>
+        <Label delay={8} size={22} color={C.acento}>
           PASO 03 · EL PROMPT
         </Label>
         <div style={{height: 20}} />
         <Kinetic text="CLAUDE TE" size={92} delay={12} stagger={1.5} id="ct" />
-        <Kinetic text="LO ESCRIBE" size={92} delay={17} stagger={1.5} color={C.lima} id="le" />
+        <Kinetic text="LO ESCRIBE" size={92} delay={17} stagger={1.5} color={C.acento} id="le" />
         <div style={{height: 40}} />
         {CALLOUTS.map((c) => {
           const s = sp(f, scanAt(c.y), {damping: 14, stiffness: 200});
           return (
             <div key={c.k} style={{display: 'flex', alignItems: 'baseline', gap: 16, marginBottom: 16, opacity: clamp(s * 2), transform: `translateX(${(1 - s) * 70}px)`}}>
-              <div style={{fontFamily: F.display, fontWeight: 800, fontSize: 30, color: C.blanco, letterSpacing: '-0.02em', minWidth: 250}}>{c.k}</div>
+              <div style={{fontFamily: F.display, fontWeight: 800, fontSize: 30, color: C.tinta, letterSpacing: '-0.02em', minWidth: 250}}>{c.k}</div>
               <div style={{fontFamily: F.mono, fontSize: 19, color: C.gris}}>{c.v}</div>
             </div>
           );
         })}
       </div>
 
-      <Label delay={150} size={22} color={C.blanco} style={{position: 'absolute', left: 1240, top: 300, opacity: tw(f, [150, 158], [0, 1]) * tw(f, [PROMPT_CLICK, PROMPT_CLICK + 4], [1, 0])}}>
+      <Label delay={150} size={22} color={C.tinta} style={{position: 'absolute', left: 1240, top: 300, opacity: tw(f, [150, 158], [0, 1]) * tw(f, [PROMPT_CLICK, PROMPT_CLICK + 4], [1, 0])}}>
         PULSA COPIAR ↓
       </Label>
 
@@ -208,8 +208,8 @@ export const Prompt: React.FC = () => {
               transform: `rotate(-8deg) scale(${lerp(3.2, 1, stampS)})`,
               opacity: clamp(stampS * 3),
               padding: '18px 54px 26px',
-              border: `12px solid ${C.coral}`,
-              outline: `4px solid ${C.coral}`,
+              border: `12px solid ${C.acento}`,
+              outline: `4px solid ${C.acento}`,
               outlineOffset: 10,
               borderRadius: 18,
               fontFamily: F.display,
@@ -217,9 +217,9 @@ export const Prompt: React.FC = () => {
               fontSize: 230,
               letterSpacing: '-0.05em',
               lineHeight: 1,
-              color: C.coral,
-              background: 'rgba(10,10,11,0.55)',
-              boxShadow: `0 0 120px rgba(255,90,54,${0.5 * pulse(f, PROMPT_CLICK + 5, 10)})`,
+              color: C.acento,
+              background: alpha(C.papel, 0.94),
+              boxShadow: `0 0 120px ${alpha(C.acento, 0.5 * pulse(f, PROMPT_CLICK + 5, 10))}`,
             }}
           >
             COPIADO

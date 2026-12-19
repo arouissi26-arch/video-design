@@ -1,13 +1,13 @@
-import {F} from './theme';
+import {C, F} from './theme';
 
 // Maquetación compartida entre el titular DOM de la intro y las partículas que
 // se generan a partir de él, para que el relevo sea exacto.
 export type LineSpec = {text: string; size: number; weight: number; baseline: number; color: string};
 
 export const INTRO_LINES: LineSpec[] = [
-  {text: 'HOW TO MAKE A', size: 118, weight: 800, baseline: 330, color: '#F4F1EA'},
-  {text: 'KILLER', size: 300, weight: 900, baseline: 640, color: '#D4FF3A'},
-  {text: 'PRESENTATION', size: 176, weight: 900, baseline: 850, color: '#F4F1EA'},
+  {text: 'HOW TO MAKE A', size: 118, weight: 800, baseline: 330, color: C.tinta},
+  {text: 'KILLER', size: 300, weight: 900, baseline: 640, color: C.acento},
+  {text: 'PRESENTATION', size: 176, weight: 900, baseline: 850, color: C.tinta},
 ];
 export const TRACK = -0.05;
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
-import {C, F} from '../theme';
+import {alpha, C, F} from '../theme';
 import {Camera, camFocus, Phone, PhoneLayout, toScene} from '../components/Phone';
 import {camSeq, ID} from '../components/camSeq';
 import {Key3D} from '../components/Key3D';
@@ -89,7 +89,7 @@ export const Pegar: React.FC = () => {
                 fontFamily: F.display,
                 fontWeight: 900,
                 fontSize: 110,
-                color: C.lima,
+                color: C.acento,
                 transform: `translateZ(40px) translateY(${fall * 600}px)`,
                 opacity: 1 - fall,
               }}
@@ -98,7 +98,7 @@ export const Pegar: React.FC = () => {
             </div>
           </div>
           <div style={{position: 'absolute', left: 0, right: 0, top: 830, display: 'flex', justifyContent: 'center', opacity: 1 - fall}}>
-            <Label delay={8} size={26} color={C.blanco}>
+            <Label delay={8} size={26} color={C.tinta}>
               PEGA EL PROMPT EN CLAUDE DESIGN
             </Label>
           </div>
@@ -119,7 +119,7 @@ export const Pegar: React.FC = () => {
                   width: 186,
                   height: 124,
                   borderRadius: 62,
-                  border: `6px solid ${C.lima}`,
+                  border: `6px solid ${C.acento}`,
                   opacity: tw(f, [104, 110], [0, 1]) * tw(f, [126, 132], [1, 0]),
                   transform: `scale(${lerp(1.5, 1, sp(f, 104, {damping: 10, stiffness: 200}))})`,
                 }}
@@ -139,7 +139,7 @@ export const Pegar: React.FC = () => {
                         borderRadius: 14,
                         overflow: 'hidden',
                         transform: `scale(${lerp(0.94, 1, pop)})`,
-                        boxShadow: `0 0 0 ${4 * (1 - pop)}px ${C.lima}`,
+                        boxShadow: `0 0 0 ${4 * (1 - pop)}px ${C.acento}`,
                       }}
                     >
                       <Img src={slideSrc(last + 1, '1080')} style={{width: FRAME.w, height: FRAME.h}} />
@@ -161,7 +161,7 @@ export const Pegar: React.FC = () => {
                               overflow: 'hidden',
                               transform: `translateY(${(1 - s) * 60}px) scale(${lerp(0.7, 1, s)})`,
                               opacity: clamp(s * 2),
-                              outline: k === last ? `4px solid ${C.blanco}` : undefined,
+                              outline: k === last ? `4px solid ${C.tinta}` : undefined,
                             }}
                           >
                             <Img src={slideSrc(k + 1, 'mini')} style={{width: THUMB.w, height: THUMB.h}} />
@@ -186,14 +186,14 @@ export const Pegar: React.FC = () => {
       {/* ---------- columna izquierda */}
       {f >= 56 ? (
         <div style={{position: 'absolute', left: 100, top: 190, width: 700}}>
-          <Label delay={58} size={22} color={C.violeta}>
+          <Label delay={58} size={22} color={C.azul}>
             PASO 04 · CLAUDE DESIGN
           </Label>
           <div style={{height: 22}} />
           {f < CANVAS_SWAP + 6 ? (
             <>
               <Kinetic text="PEGA Y" size={100} delay={62} stagger={1.5} id="py" out={CANVAS_SWAP - 6} />
-              <Kinetic text="ENVÍA" size={100} delay={67} stagger={1.5} color={C.violeta} id="en" out={CANVAS_SWAP - 4} />
+              <Kinetic text="ENVÍA" size={100} delay={67} stagger={1.5} color={C.azul} id="en" out={CANVAS_SWAP - 4} />
               <div style={{height: 28}} />
               <Label delay={106} size={20} color={C.gris}>
                 PESTAÑA DE DIAPOSITIVAS ↓
@@ -209,7 +209,7 @@ export const Pegar: React.FC = () => {
                     fontSize: 250,
                     letterSpacing: '-0.06em',
                     lineHeight: 0.85,
-                    color: C.blanco,
+                    color: C.tinta,
                     fontVariantNumeric: 'tabular-nums',
                     transform: `scale(${1 + 0.06 * pop * (1 - pop) * 4})`,
                     transformOrigin: 'left bottom',
@@ -217,9 +217,9 @@ export const Pegar: React.FC = () => {
                 >
                   {String(shown).padStart(2, '0')}
                 </div>
-                <div style={{fontFamily: F.display, fontWeight: 800, fontSize: 60, color: C.violeta, marginBottom: 18}}>/12</div>
+                <div style={{fontFamily: F.display, fontWeight: 800, fontSize: 60, color: C.azul, marginBottom: 18}}>/12</div>
               </div>
-              <Label delay={CANVAS_SWAP + 8} size={22} color={C.blanco} style={{marginTop: 18}}>
+              <Label delay={CANVAS_SWAP + 8} size={22} color={C.tinta} style={{marginTop: 18}}>
                 DIAPOSITIVAS EN EL LIENZO
               </Label>
               {/* muro de diapositivas que se llena una a una */}
@@ -240,8 +240,8 @@ export const Pegar: React.FC = () => {
                           height: 88,
                           borderRadius: 6,
                           overflow: 'hidden',
-                          background: 'rgba(244,241,234,0.05)',
-                          border: '1px solid rgba(244,241,234,0.12)',
+                          background: alpha(C.tinta, 0.05),
+                          border: `1px solid ${alpha(C.tinta, 0.14)}`,
                         }}
                       >
                         {f >= SLIDE_AT(k) ? (

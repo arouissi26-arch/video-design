@@ -25,11 +25,11 @@ export const Key3D: React.FC<{
   return (
     <div style={{position: 'relative', width: w, height: h, transformStyle: 'preserve-3d'}}>
       {/* base / sombra */}
-      <div style={{...side('translateZ(0px)', w * 1.04, h * 1.04, 'rgba(0,0,0,0.5)'), filter: 'blur(14px)'}} />
-      <div style={side(`rotateX(-90deg) translateZ(${h / 2}px) translateY(${-z / 2}px)`, w, z, '#BDB7A6')} />
-      <div style={side(`rotateY(90deg) translateZ(${w / 2}px) translateX(${z / 2}px)`, z, h, '#A9A391')} />
-      <div style={side(`rotateY(-90deg) translateZ(${w / 2}px) translateX(${-z / 2}px)`, z, h, '#CFCAB9')} />
-      <div style={side(`rotateX(90deg) translateZ(${h / 2}px) translateY(${z / 2}px)`, w, z, '#D9D4C3')} />
+      <div style={{...side('translateZ(0px)', w * 1.04, h * 1.04, 'rgba(70,44,22,0.45)'), filter: 'blur(14px)'}} />
+      <div style={side(`rotateX(-90deg) translateZ(${h / 2}px) translateY(${-z / 2}px)`, w, z, '#100D0B')} />
+      <div style={side(`rotateY(90deg) translateZ(${w / 2}px) translateX(${z / 2}px)`, z, h, '#0B0908')} />
+      <div style={side(`rotateY(-90deg) translateZ(${w / 2}px) translateX(${-z / 2}px)`, z, h, '#2A241E')} />
+      <div style={side(`rotateX(90deg) translateZ(${h / 2}px) translateY(${z / 2}px)`, w, z, '#332C25')} />
       {/* cara superior */}
       <div
         style={{
@@ -37,8 +37,8 @@ export const Key3D: React.FC<{
           inset: 0,
           transform: `translateZ(${z}px)`,
           borderRadius: 22,
-          background: `linear-gradient(150deg, #FFFDF6, ${C.blanco} 55%, #DCD7C6)`,
-          boxShadow: `inset 0 -10px 0 rgba(0,0,0,0.08), 0 0 ${90 * glow}px ${C.lima}`,
+          background: `linear-gradient(150deg, #4A4138, ${C.tinta} 55%, #141110)`,
+          boxShadow: `inset 0 -10px 0 rgba(0,0,0,0.35), inset 0 1.5px 0 rgba(255,255,255,0.14), 0 0 ${90 * glow}px ${C.acento}`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -46,8 +46,8 @@ export const Key3D: React.FC<{
           fontWeight: 800,
           fontSize,
           letterSpacing: '-0.04em',
-          color: C.negro,
-          outline: glow > 0.05 ? `${6 * glow}px solid ${C.lima}` : undefined,
+          color: C.papel,
+          outline: glow > 0.05 ? `${6 * glow}px solid ${C.acento}` : undefined,
         }}
       >
         {label}

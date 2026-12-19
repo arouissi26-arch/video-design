@@ -22,7 +22,7 @@ export const CanvaWindow: React.FC<{
       borderRadius: 22,
       overflow: 'hidden',
       background: '#F3F4F7',
-      boxShadow: '0 60px 140px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.15)',
+      boxShadow: '0 60px 140px rgba(70,44,22,0.38), 0 0 0 1px rgba(70,44,22,0.12)',
       fontFamily: F.ui,
     }}
   >
@@ -67,8 +67,8 @@ export const CanvaWindow: React.FC<{
             position: 'absolute',
             inset: 40,
             borderRadius: 20,
-            border: `3px dashed ${drop > 0.01 ? C.violeta : '#B9BCC8'}`,
-            background: `rgba(123,77,255,${0.04 + 0.14 * drop})`,
+            border: `3px dashed ${drop > 0.01 ? C.azul : '#B9BCC8'}`,
+            background: `rgba(44,62,114,${0.04 + 0.12 * drop})`,
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',

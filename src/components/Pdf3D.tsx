@@ -33,10 +33,10 @@ export const Pdf3D: React.FC<{w?: number; rotX?: number; rotY?: number; rotZ?: n
       }}
     >
       {Array.from({length: 8}).map((_, k) => (
-        <div key={k} style={{...face(-k * 2.2, '#B83A1F'), backfaceVisibility: 'visible'}} />
+        <div key={k} style={{...face(-k * 2.2, '#8E3519'), backfaceVisibility: 'visible'}} />
       ))}
-      <div style={face(-18, `linear-gradient(160deg, #E0482A, #A8341C)`, true)} />
-      <div style={{...face(1, `linear-gradient(160deg, #FF7A5C, ${C.coral} 45%, #E04424)`)}}>
+      <div style={face(-18, `linear-gradient(160deg, #B5482A, #85301A)`, true)} />
+      <div style={{...face(1, `linear-gradient(160deg, #E07A55, ${C.acento} 45%, #A9411F)`)}}>
         {/* esquina doblada */}
         <div
           style={{
@@ -45,7 +45,7 @@ export const Pdf3D: React.FC<{w?: number; rotX?: number; rotY?: number; rotZ?: n
             top: 0,
             width: fold,
             height: fold,
-            background: 'linear-gradient(225deg, transparent 50%, #FFC2B3 50%)',
+            background: 'linear-gradient(225deg, transparent 50%, #F3C2AA 50%)',
           }}
         />
         {[0, 1, 2].map((i) => (

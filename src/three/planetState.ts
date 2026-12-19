@@ -21,15 +21,15 @@ const cards = [START.card1, START.card2, START.card3, START.card4, START.card5, 
 
 // posición (unidades del mundo; 1 u ≈ 85.6 px) y escala del planeta en cada tramo
 const SPOTS: {from: number; x: number; y: number; s: number; o: number}[] = [
-  {from: 0, x: 0, y: 0.05, s: 1.12, o: 0.8},
-  {from: START.resultado + 20, x: 6.2, y: 3.0, s: 0.55, o: 0.55},
-  {from: START.modelo, x: -6.0, y: -2.4, s: 0.78, o: 0.6},
-  {from: START.idea, x: 6.0, y: 2.6, s: 0.62, o: 0.6},
-  {from: START.prompt, x: -6.4, y: 2.7, s: 0.6, o: 0.55},
-  {from: START.pegar, x: 6.4, y: -2.7, s: 0.7, o: 0.6},
-  {from: START.itera, x: -6.6, y: -2.8, s: 0.62, o: 0.55},
-  {from: START.canva, x: 6.6, y: 3.0, s: 0.5, o: 0.45},
-  {from: START.final + 60, x: 0, y: 0.05, s: 1.12, o: 0.8},
+  {from: 0, x: 0, y: 0.05, s: 1.12, o: 1},
+  {from: START.resultado + 20, x: 6.2, y: 3.0, s: 0.55, o: 0.85},
+  {from: START.modelo, x: -8.3, y: 4.3, s: 0.5, o: 0.85},
+  {from: START.idea, x: 8.6, y: -4.5, s: 0.62, o: 0.85},
+  {from: START.prompt, x: -6.4, y: 2.7, s: 0.6, o: 0.8},
+  {from: START.pegar, x: 6.4, y: -2.7, s: 0.7, o: 0.8},
+  {from: START.itera, x: -6.6, y: -2.8, s: 0.62, o: 0.8},
+  {from: START.canva, x: -8.2, y: 4.1, s: 0.45, o: 0.75},
+  {from: START.final + 60, x: 0, y: 0.05, s: 1.12, o: 0.9},
 ];
 
 export const planetState = (g: number) => {

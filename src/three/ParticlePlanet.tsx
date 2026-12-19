@@ -11,14 +11,15 @@ const N = 20000;
 const UNIT = 1080 / (2 * 20 * Math.tan((35 / 2) * (Math.PI / 180))); // px por unidad en z = 0
 
 const hex = (h: string) => new THREE.Color(h);
+// Colores pensados para fondo crema: tonos tierra (planeta) y azul noche (anillo)
 const PAL = {
-  blanco: hex('#F4F1EA'),
-  arena: hex('#E8C58C'),
-  coral: hex('#FF5A36'),
-  naranja: hex('#FF9A3C'),
-  violeta: hex('#7B4DFF'),
-  lavanda: hex('#B7A2FF'),
-  lima: hex('#D4FF3A'),
+  tinta: hex('#1E1A16'),
+  arena: hex('#B8946A'),
+  terracota: hex('#C9532D'),
+  ocre: hex('#C88A2A'),
+  marron: hex('#6E4630'),
+  azul: hex('#2C3E72'),
+  pizarra: hex('#8A93B8'),
 };
 
 type Data = {
@@ -35,7 +36,7 @@ const build = (textPx: Float32Array): Data => {
   const scatter = new Float32Array(N * 3);
   const isRing = new Uint8Array(N);
   const delay = new Float32Array(N);
-  const colPlanet = new Float32Array(N * 3);
+  const colPlanet = new Float32Array(N * 4);
   const R = 2.6;
   const c = new THREE.Color();
   for (let i = 0; i < N; i++) {
@@ -56,11 +57,11 @@ const build = (textPx: Float32Array): Data => {
       const lat = y / R;
       const band = Math.sin(lat * 9 + Math.sin(th * 2) * 0.35);
       if (band > 0.55) c.copy(PAL.arena);
-      else if (band > 0.1) c.copy(PAL.blanco);
-      else if (band > -0.45) c.copy(PAL.naranja).lerp(PAL.arena, 0.5);
-      else c.copy(PAL.coral);
-      if (rnd(i * 3.1) > 0.985) c.copy(PAL.lima);
-      c.multiplyScalar(0.75 + rnd(i) * 0.35);
+      else if (band > 0.1) c.copy(PAL.ocre);
+      else if (band > -0.45) c.copy(PAL.terracota);
+      else c.copy(PAL.marron);
+      if (rnd(i * 3.1) > 0.985) c.copy(PAL.azul);
+      c.multiplyScalar(0.85 + rnd(i) * 0.25);
     } else {
       const a = rnd(i * 1.7) * Math.PI * 2;
       const rr = 3.5 + Math.pow(rnd(i * 2.3), 0.8) * 2.4;
@@ -68,16 +69,18 @@ const build = (textPx: Float32Array): Data => {
       z = Math.sin(a) * rr;
       y = (rnd(i * 5.1) - 0.5) * 0.06;
       const t = (rr - 3.5) / 2.4;
-      c.copy(PAL.violeta).lerp(PAL.lavanda, t);
-      if (rnd(i * 4.7) > 0.96) c.copy(PAL.lima);
-      if (t > 0.42 && t < 0.5) c.multiplyScalar(0.25); // división de Cassini
+      c.copy(PAL.azul).lerp(PAL.pizarra, t);
+      if (rnd(i * 4.7) > 0.96) c.copy(PAL.terracota);
     }
     planet[i * 3] = x;
     planet[i * 3 + 1] = y;
     planet[i * 3 + 2] = z;
-    colPlanet[i * 3] = c.r;
-    colPlanet[i * 3 + 1] = c.g;
-    colPlanet[i * 3 + 2] = c.b;
+    colPlanet[i * 4] = c.r;
+    colPlanet[i * 4 + 1] = c.g;
+    colPlanet[i * 4 + 2] = c.b;
+    // alfa: la división de Cassini del anillo queda casi transparente
+    const tt = ring ? (Math.hypot(x, z) - 3.5) / 2.4 : 0;
+    colPlanet[i * 4 + 3] = ring && tt > 0.42 && tt < 0.5 ? 0.15 : 1;
     // dispersión radial: forma un campo de estrellas que cubre la pantalla
     const len = Math.hypot(x, y, z) || 1;
     const d = 5 + Math.pow(rnd(i * 9.3), 0.7) * 16;
@@ -95,7 +98,7 @@ const discTexture = () => {
   const g = c.getContext('2d')!;
   const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
   grd.addColorStop(0, 'rgba(255,255,255,1)');
-  grd.addColorStop(0.35, 'rgba(255,255,255,0.9)');
+  grd.addColorStop(0.55, 'rgba(255,255,255,1)');
   grd.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = grd;
   g.fillRect(0, 0, 64, 64);
@@ -107,7 +110,7 @@ const Points: React.FC<{data: Data; frame: number}> = ({data, frame}) => {
   const geo = useMemo(() => {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
-    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
+    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(N * 4), 4));
     return g;
   }, []);
   const mat = useMemo(
@@ -118,7 +121,7 @@ const Points: React.FC<{data: Data; frame: number}> = ({data, frame}) => {
         vertexColors: true,
         transparent: true,
         depthWrite: false,
-        blending: THREE.AdditiveBlending,
+        blending: THREE.NormalBlending,
         sizeAttenuation: true,
       }),
     [],
@@ -141,7 +144,8 @@ const Points: React.FC<{data: Data; frame: number}> = ({data, frame}) => {
   const cz = Math.cos(tiltZ);
   const sz = Math.sin(tiltZ);
   const drift = frame * 0.004;
-  const white = PAL.blanco;
+  const ink = PAL.tinta;
+  const accent = PAL.terracota;
 
   for (let i = 0; i < N; i++) {
     const j = i * 3;
@@ -194,19 +198,24 @@ const Points: React.FC<{data: Data; frame: number}> = ({data, frame}) => {
     pa[j + 1] = Y;
     pa[j + 2] = Z;
 
-    // color: blanco sobre texto, paleta en planeta, más tenue disperso
-    const dim = 0.45 + 0.55 * f;
-    const r = data.colPlanet[j] * dim;
-    const g = data.colPlanet[j + 1] * dim;
-    const b = data.colPlanet[j + 2] * dim;
-    ca[j] = r + (white.r - r) * te;
-    ca[j + 1] = g + (white.g - g) * te;
-    ca[j + 2] = b + (white.b - b) * te;
+    // color: tinta sobre el texto, paleta en el planeta, más transparente disperso
+    const q = i * 4;
+    const r = data.colPlanet[q];
+    const g = data.colPlanet[q + 1];
+    const b = data.colPlanet[q + 2];
+    const a = data.colPlanet[q + 3] * (0.3 + 0.7 * f);
+    // «KILLER» en terracota, el resto del titular en tinta (como las letras DOM)
+    const ty0 = data.text[i * 2 + 1];
+    const tc = ty0 > 400 && ty0 < 680 ? accent : ink;
+    ca[q] = r + (tc.r - r) * te;
+    ca[q + 1] = g + (tc.g - g) * te;
+    ca[q + 2] = b + (tc.b - b) * te;
+    ca[q + 3] = a + (1 - a) * te;
   }
   pos.needsUpdate = true;
   col.needsUpdate = true;
   mat.opacity = st.opacity;
-  mat.size = 0.06 + 0.03 * (1 - st.form) + 0.05 * st.text;
+  mat.size = 0.07 + 0.03 * (1 - st.form) + 0.09 * st.text;
 
   return <points geometry={geo} material={mat} frustumCulled={false} />;
 };

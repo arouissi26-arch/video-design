@@ -94,8 +94,8 @@ export const Phone: React.FC<{
             inset: 0,
             borderRadius: r + bez,
             transform: `translateZ(${-depth - 40}px) translate(${-rotY * 2}px, ${30 + rotX * 2}px)`,
-            boxShadow: '0 60px 140px rgba(0,0,0,0.75), 0 20px 50px rgba(0,0,0,0.5)',
-            background: 'rgba(0,0,0,0.35)',
+            boxShadow: '0 60px 140px rgba(70,44,22,0.42), 0 20px 50px rgba(70,44,22,0.30)',
+            background: 'rgba(70,44,22,0.18)',
             filter: 'blur(8px)',
           }}
         />

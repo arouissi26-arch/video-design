@@ -1,15 +1,17 @@
 import {continueRender, delayRender, staticFile} from 'remotion';
 
-// Paleta del vídeo. Los acentos se mantienen: el coral y el violeta casan con el
-// naranja solar y el lavanda de las diapositivas; la lima se reserva para
-// destellos y momentos de acción.
+// Paleta del vídeo: crema cálida + tinta, con terracota como acento principal
+// (casa con el símbolo de Claude y con el sol de las diapositivas), azul noche
+// (el espacio de las diapositivas) y ocre dorado para clics y detalles.
 export const C = {
-  negro: '#0A0A0B',
-  blanco: '#F4F1EA',
-  lima: '#D4FF3A',
-  violeta: '#7B4DFF',
-  coral: '#FF5A36',
-  gris: '#8A877F',
+  fondo: '#F1E9DA', // crema
+  papel: '#FBF7EF', // crema clara: paneles, teclas, destellos
+  arena: '#E3D6BF', // crema oscura: bloques secundarios
+  tinta: '#1E1A16', // casi negro cálido: textos
+  acento: '#C9532D', // terracota
+  azul: '#2C3E72', // azul noche
+  ocre: '#B57A1C', // ocre dorado
+  gris: '#857A6B', // gris cálido: etiquetas
   // Colores medidos en las capturas de la app de Claude
   app: {
     fondo: '#191919',
@@ -28,6 +30,12 @@ export const C = {
 // Fuentes de Google Fonts (Unbounded, JetBrains Mono, Inter) servidas desde
 // public/fuentes: son los mismos .woff2 variables que sirve fonts.gstatic.com.
 // Inter es la fuente libre más cercana a la de la app de Claude.
+/** Color hex con transparencia. */
+export const alpha = (hex: string, a: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+};
+
 export const F = {
   display: 'Unbounded',
   mono: 'JetBrains Mono',

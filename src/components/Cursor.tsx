@@ -1,5 +1,5 @@
 import React from 'react';
-import {C} from '../theme';
+import {alpha, C} from '../theme';
 import {bezier, clamp, E, P, pulse, tw} from '../util';
 
 export type CKey = {f: number; p: P};
@@ -80,9 +80,9 @@ export const Cursor: React.FC<{
                   left: -(15 + pr * 75),
                   top: -(15 + pr * 75),
                   borderRadius: '50%',
-                  border: `${6 * (1 - pr) + 1.5}px solid ${C.coral}`,
+                  border: `${6 * (1 - pr) + 1.5}px solid ${C.acento}`,
                   opacity: 1 - pr,
-                  boxShadow: `0 0 30px ${C.coral}`,
+                  boxShadow: `0 0 24px ${alpha(C.acento, 0.5)}`,
                 }}
               />
               <div
@@ -93,7 +93,7 @@ export const Cursor: React.FC<{
                   left: -9,
                   top: -9,
                   borderRadius: '50%',
-                  background: C.coral,
+                  background: C.acento,
                   opacity: (1 - pr) * 0.9,
                   transform: `scale(${1 + pr * 1.5})`,
                 }}

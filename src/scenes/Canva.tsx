@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
-import {C, F} from '../theme';
+import {alpha, C, F} from '../theme';
 import {Camera, camApply, camFocus, nscale, Phone, PhoneLayout, Slice, toScene} from '../components/Phone';
 import {camSeq, ID} from '../components/camSeq';
 import {Cursor, cursorPath, magnet} from '../components/Cursor';
@@ -35,7 +35,7 @@ const FilledCanvas: React.FC = () => (
     </div>
     <Patch x={0} y={2090} w={1080} h={240} color={C.app.caja} />
     {[0, 1, 2].map((k) => (
-      <div key={k} style={{position: 'absolute', left: 55 + k * 360, top: 2118, width: 338, height: 190, borderRadius: 12, overflow: 'hidden', outline: k === 0 ? `4px solid ${C.blanco}` : undefined}}>
+      <div key={k} style={{position: 'absolute', left: 55 + k * 360, top: 2118, width: 338, height: 190, borderRadius: 12, overflow: 'hidden', outline: k === 0 ? `4px solid ${C.tinta}` : undefined}}>
         <Img src={slideSrc(k + 1, 'mini')} style={{width: 338, height: 190}} />
       </div>
     ))}
@@ -116,7 +116,8 @@ export const Canva: React.FC = () => {
     w: lerp(r0.w, 1920, flip),
   };
   const hold = tw(f, [FLIP[1], 360], [1, 1.05], (t) => t);
-  const caption = tw(f, [54, 66], [0, 1], E.out) * tw(f, [FLIP[0] - 6, FLIP[0] + 6], [1, 0]);
+  // el rótulo entra cuando el móvil ya se ha ido, para no pisarlo
+  const caption = tw(f, [128, 140], [0, 1], E.out) * tw(f, [FLIP[0] - 6, FLIP[0] + 6], [1, 0]);
 
   return (
     <AbsoluteFill>
@@ -139,7 +140,7 @@ export const Canva: React.FC = () => {
                       height: 102,
                       borderRadius: 26,
                       background: `rgba(255,255,255,${0.1 * mag.k})`,
-                      boxShadow: `0 0 0 ${5 * pulse(f, DL_CLICK + 3, 8)}px ${C.lima}`,
+                      boxShadow: `0 0 0 ${5 * pulse(f, DL_CLICK + 3, 8)}px ${C.acento}`,
                       transform: `scale(${1 - 0.15 * pulse(f, DL_CLICK + 2, 4)})`,
                     }}
                   >
@@ -214,7 +215,7 @@ export const Canva: React.FC = () => {
           </div>
           {f > PDF_LAND && f < 136 ? (
             <div style={{position: 'absolute', left: -230, top: 40, width: 460, textAlign: 'center', opacity: tw(f, [PDF_LAND + 4, PDF_LAND + 12], [0, 1]) * tw(f, [128, 136], [1, 0])}}>
-              <div style={{fontFamily: F.mono, fontSize: 22, color: C.blanco, letterSpacing: '0.04em'}}>El_Sistema_Solar.pdf</div>
+              <div style={{fontFamily: F.mono, fontSize: 22, color: C.tinta, letterSpacing: '0.04em'}}>El_Sistema_Solar.pdf</div>
               <div style={{fontFamily: F.mono, fontSize: 18, color: C.gris, marginTop: 8, letterSpacing: '0.12em'}}>12 PÁGINAS</div>
             </div>
           ) : null}
@@ -225,7 +226,7 @@ export const Canva: React.FC = () => {
       {pulse(f, DL_CLICK + 2, 6) > 0 ? (
         <AbsoluteFill
           style={{
-            background: `radial-gradient(circle at ${btn.x}px ${btn.y}px, rgba(212,255,58,0.6), rgba(212,255,58,0) 40%)`,
+            background: `radial-gradient(circle at ${btn.x}px ${btn.y}px, ${alpha(C.acento, 0.45)}, ${alpha(C.acento, 0)} 40%)`,
             opacity: pulse(f, DL_CLICK + 2, 6),
           }}
         />
@@ -249,16 +250,16 @@ export const Canva: React.FC = () => {
             fontWeight: 800,
             fontSize: 58,
             letterSpacing: '-0.03em',
-            color: C.blanco,
+            color: C.tinta,
           }}
         >
           <span>Descarga el PDF</span>
-          <Arrow w={110} color={C.lima} p={tw(f, [60, 80], [0, 1], E.out)} />
-          <span style={{color: f >= 104 ? C.blanco : 'rgba(244,241,234,0.3)'}}>súbelo a Canva</span>
+          <Arrow w={110} color={C.acento} p={tw(f, [134, 152], [0, 1], E.out)} />
+          <span style={{color: f >= PDF_DROP ? C.tinta : alpha(C.tinta, 0.3)}}>súbelo a Canva</span>
         </div>
       ) : null}
 
-      <Label delay={8} size={22} color={C.lima} style={{position: 'absolute', left: 1180, top: 300, opacity: tw(f, [8, 14], [0, 1]) * tw(f, [50, 58], [1, 0])}}>
+      <Label delay={8} size={22} color={C.acento} style={{position: 'absolute', left: 1180, top: 300, opacity: tw(f, [8, 14], [0, 1]) * tw(f, [50, 58], [1, 0])}}>
         PASO 06 · DESCARGA
       </Label>
 

@@ -1,6 +1,6 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
-import {C, F} from '../theme';
+import {alpha, C, F} from '../theme';
 import {INTRO_LINES, measureIntro, TRACK} from '../introLayout';
 import {useFontsLoaded} from '../hooks';
 import {Label} from '../components/type';
@@ -16,7 +16,7 @@ export const ClaudeLogo: React.FC<{f: number; start: number; width: number; out?
   const o = out !== undefined ? tw(f, [out, out + 12], [1, 0], E.in) : 1;
   return (
     <div style={{position: 'relative', width, height: h, opacity: o}}>
-      {/* palabra «Claude» (de la versión para fondo oscuro), revelada con máscara */}
+      {/* palabra «Claude» (de la versión para fondo claro), revelada con máscara */}
       <div
         style={{
           position: 'absolute',
@@ -25,7 +25,7 @@ export const ClaudeLogo: React.FC<{f: number; start: number; width: number; out?
           transform: `translateX(${(1 - wordP) * -60}px)`,
         }}
       >
-        <Img src={staticFile('marca/claude-logo-fondo-oscuro.svg')} style={{width, height: h, display: 'block'}} />
+        <Img src={staticFile('marca/claude-logo-fondo-claro.svg')} style={{width, height: h, display: 'block'}} />
       </div>
       {/* símbolo */}
       <Img
@@ -37,7 +37,7 @@ export const ClaudeLogo: React.FC<{f: number; start: number; width: number; out?
           width: sparkW,
           height: sparkW,
           transform: `scale(${s}) rotate(${rot}deg)`,
-          filter: `drop-shadow(0 0 ${30 * pulse(f, start + 6, 14)}px rgba(217,119,87,0.9))`,
+          filter: `drop-shadow(0 0 ${30 * pulse(f, start + 6, 14)}px rgba(217,119,87,0.6))`,
         }}
       />
     </div>
@@ -122,10 +122,10 @@ export const Intro: React.FC = () => {
 
       {/* etiquetas de esquina */}
       <AbsoluteFill style={{opacity: tw(f, [130, 148], [1, 0])}}>
-        <Label delay={6} size={18} style={{position: 'absolute', left: 64, top: 56}} color={C.blanco}>
+        <Label delay={6} size={18} style={{position: 'absolute', left: 64, top: 56}} color={C.tinta}>
           TUTORIAL · 06 PASOS
         </Label>
-        <Label delay={9} size={18} style={{position: 'absolute', right: 64, top: 56}} color={C.lima}>
+        <Label delay={9} size={18} style={{position: 'absolute', right: 64, top: 56}} color={C.acento}>
           CLAUDE + CLAUDE DESIGN
         </Label>
         <Label delay={12} size={18} style={{position: 'absolute', left: 64, bottom: 56}} color={C.gris}>
@@ -139,14 +139,14 @@ export const Intro: React.FC = () => {
       {/* logo de Claude */}
       {f >= 84 ? (
         <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
-          <AbsoluteFill style={{background: 'radial-gradient(ellipse 30% 22% at 50% 50%, rgba(10,10,11,0.85), rgba(10,10,11,0) 100%)', opacity: tw(f, [84, 100], [0, 1]) * tw(f, [136, 148], [1, 0])}} />
+          <AbsoluteFill style={{background: `radial-gradient(ellipse 30% 22% at 50% 50%, ${alpha(C.fondo, 0.9)}, ${alpha(C.fondo, 0)} 100%)`, opacity: tw(f, [84, 100], [0, 1]) * tw(f, [136, 148], [1, 0])}} />
           <div style={{transform: `translateY(${-10}px) scale(${tw(f, [84, 150], [1.04, 0.96])})`}}>
             <ClaudeLogo f={f} start={88} width={760} out={138} />
           </div>
           <Label
             delay={106}
             size={22}
-            color={C.blanco}
+            color={C.tinta}
             style={{position: 'absolute', top: 540 + 120, opacity: tw(f, [136, 146], [1, 0])}}
           >
             CÓMO CREAR UNA PRESENTACIÓN BRUTAL CON IA
@@ -154,7 +154,7 @@ export const Intro: React.FC = () => {
         </AbsoluteFill>
       ) : null}
 
-      {flash > 0 ? <AbsoluteFill style={{background: C.blanco, opacity: flash * 0.55}} /> : null}
+      {flash > 0 ? <AbsoluteFill style={{background: C.papel, opacity: flash * 0.8}} /> : null}
     </AbsoluteFill>
   );
 };

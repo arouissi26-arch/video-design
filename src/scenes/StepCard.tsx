@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {C, F} from '../theme';
+import {alpha, C, F} from '../theme';
 import {Kinetic, Label} from '../components/type';
 import {MotionBlur} from '../components/fx';
 import {clamp, E, tw} from '../util';
@@ -10,7 +10,7 @@ export const StepCard: React.FC<{n: number; lines: string[]; entry?: 'diagonal' 
   n,
   lines,
   entry = 'diagonal',
-  accent = C.lima,
+  accent = C.acento,
 }) => {
   const f = useCurrentFrame();
   const D = 45;
@@ -25,7 +25,7 @@ export const StepCard: React.FC<{n: number; lines: string[]; entry?: 'diagonal' 
 
   // salida del título
   const outT = tw(f, [35, 45], [0, 1], E.in);
-  // relleno lima de entrada (si viene de un wipe circular)
+  // relleno de color de entrada (si viene de un wipe circular)
   const fill = entry === 'circle' ? tw(f, [0, 14], [1, 0], E.expoOut) : 0;
   const size = lines.length > 1 ? 104 : 128;
 
@@ -63,7 +63,7 @@ export const StepCard: React.FC<{n: number; lines: string[]; entry?: 'diagonal' 
             fontSize: 980,
             letterSpacing: '-0.08em',
             lineHeight: 1,
-            color: 'rgba(244,241,234,0.09)',
+            color: alpha(accent, 0.1),
             whiteSpace: 'nowrap',
           }}
         >
@@ -99,7 +99,7 @@ export const StepCard: React.FC<{n: number; lines: string[]; entry?: 'diagonal' 
       {fill > 0 ? (
         <AbsoluteFill
           style={{
-            background: C.lima,
+            background: C.acento,
             clipPath: `circle(${fill * 120}% at 50% 50%)`,
           }}
         />

@@ -10,7 +10,7 @@ export const Label: React.FC<{
   size?: number;
   style?: React.CSSProperties;
   delay?: number;
-}> = ({children, color = C.blanco, size = 20, style, delay = 0}) => {
+}> = ({children, color = C.tinta, size = 20, style, delay = 0}) => {
   const f = useCurrentFrame();
   const p = tw(f, [delay, delay + 14], [0, 1], E.out);
   const text = typeof children === 'string' ? children : null;
@@ -31,7 +31,7 @@ export const Label: React.FC<{
       }}
     >
       {shown}
-      {text && p < 1 && p > 0 ? <span style={{color: C.lima}}>▌</span> : null}
+      {text && p < 1 && p > 0 ? <span style={{color: C.acento}}>▌</span> : null}
     </div>
   );
 };
@@ -62,7 +62,7 @@ export const Kinetic: React.FC<{
   delay = 0,
   stagger = 2,
   mode = 'rise',
-  color = C.blanco,
+  color = C.tinta,
   weight = 900,
   tracking = -0.055,
   style,
@@ -152,7 +152,7 @@ export const Counter: React.FC<{
   color?: string;
   pad?: number;
   style?: React.CSSProperties;
-}> = ({from, to, start, end, size, color = C.blanco, pad = 2, style}) => {
+}> = ({from, to, start, end, size, color = C.tinta, pad = 2, style}) => {
   const f = useCurrentFrame();
   const v = Math.round(tw(f, [start, end], [from, to], E.out));
   const bump = f >= start && f <= end + 6 ? 1 + 0.04 * Math.sin((f - start) * 1.3) * (1 - (f - start) / (end - start + 6)) : 1;

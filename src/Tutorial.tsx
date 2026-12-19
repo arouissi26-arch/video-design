@@ -28,7 +28,7 @@ const gridOpacity = (g: number) => {
 export const Tutorial: React.FC = () => {
   const g = useCurrentFrame();
   return (
-    <AbsoluteFill style={{background: C.negro, overflow: 'hidden'}}>
+    <AbsoluteFill style={{background: `radial-gradient(ellipse 80% 75% at 50% 45%, ${C.papel}, ${C.fondo} 60%, ${C.arena})`, overflow: 'hidden'}}>
       <Grid opacity={gridOpacity(g)} offsetX={-g * 0.6} offsetY={-g * 0.25} reveal={clamp(g / 40)} />
       <ParticlePlanet />
       <GlitchWrap amount={glitchAmount(g)} seed={g}>
@@ -46,7 +46,7 @@ export const Tutorial: React.FC = () => {
             <Modelo />
           </Series.Sequence>
           <Series.Sequence durationInFrames={DUR.card2} name="Paso 02">
-            <StepCard n={2} lines={['EXPLICA TU IDEA']} accent={C.coral} />
+            <StepCard n={2} lines={['EXPLICA TU IDEA']} accent={C.ocre} />
           </Series.Sequence>
           <Series.Sequence durationInFrames={DUR.idea} name="3 · Explica tu idea">
             <Idea />
@@ -58,13 +58,13 @@ export const Tutorial: React.FC = () => {
             <Prompt />
           </Series.Sequence>
           <Series.Sequence durationInFrames={DUR.card4} name="Paso 04">
-            <StepCard n={4} lines={['PÉGALO EN', 'CLAUDE DESIGN']} entry="circle" accent={C.violeta} />
+            <StepCard n={4} lines={['PÉGALO EN', 'CLAUDE DESIGN']} entry="circle" accent={C.azul} />
           </Series.Sequence>
           <Series.Sequence durationInFrames={DUR.pegar} name="5 · Pégalo en Claude Design">
             <Pegar />
           </Series.Sequence>
           <Series.Sequence durationInFrames={DUR.card5} name="Paso 05">
-            <StepCard n={5} lines={['ITERA']} accent={C.coral} />
+            <StepCard n={5} lines={['ITERA']} accent={C.ocre} />
           </Series.Sequence>
           <Series.Sequence durationInFrames={DUR.itera} name="6 · Itera">
             <Itera />
@@ -81,8 +81,8 @@ export const Tutorial: React.FC = () => {
         </Series>
       </GlitchWrap>
       <DiagonalWipes />
-      <Vignette strength={0.62} />
-      <Grain opacity={0.16} />
+      <Vignette strength={0.22} />
+      <Grain opacity={0.2} />
       <SoundTrack />
       {/* referencia para depurar: START.intro */}
       <div style={{display: 'none'}}>{START.intro}</div>

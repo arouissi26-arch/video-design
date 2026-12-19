@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {C, F} from '../theme';
+import {alpha, C, F} from '../theme';
 import {useCharX} from '../hooks';
 import {Counter, Label} from '../components/type';
 import {Slide} from '../components/Slide';
@@ -37,7 +37,7 @@ const ZoomWord: React.FC<{f: number}> = ({f}) => {
               fontFamily: F.display,
               fontWeight: 900,
               fontSize: size,
-              color: C.lima,
+              color: C.acento,
               transform: `translateY(${(1 - s) * 160}px) scale(${lerp(1.8, 1, s)})`,
               opacity: clamp(s * 2),
             }}
@@ -104,18 +104,18 @@ export const Resultado: React.FC = () => {
 
       {/* contador */}
       <div style={{position: 'absolute', left: 80, bottom: 70, opacity: 1 - exit}}>
-        <Label delay={20} size={20} color={C.lima} style={{marginBottom: 14}}>
+        <Label delay={20} size={20} color={C.acento} style={{marginBottom: 14}}>
           DIAPOSITIVAS CREADAS
         </Label>
         <div style={{display: 'flex', alignItems: 'flex-end', gap: 18}}>
-          <Counter from={0} to={12} start={22} end={64} size={230} color={C.blanco} />
+          <Counter from={0} to={12} start={22} end={64} size={230} color={C.tinta} />
           <div style={{fontFamily: F.mono, fontSize: 22, color: C.gris, marginBottom: 22, letterSpacing: '0.1em'}}>
             / EL SISTEMA SOLAR
           </div>
         </div>
       </div>
       <div style={{position: 'absolute', right: 80, top: 64, textAlign: 'right', opacity: 1 - exit}}>
-        <Label delay={30} size={20} color={C.blanco}>
+        <Label delay={30} size={20} color={C.tinta}>
           PRIMERO, EL RESULTADO
         </Label>
         <Label delay={36} size={20} color={C.gris} style={{marginTop: 10}}>

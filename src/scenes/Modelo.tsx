@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {C} from '../theme';
+import {alpha, C} from '../theme';
 import {Camera, camApply, camFocus, Phone, PhoneLayout, Slice, toScene} from '../components/Phone';
 import {camSeq, ID} from '../components/camSeq';
 import {Cursor, cursorPath, magnet} from '../components/Cursor';
@@ -79,16 +79,16 @@ export const Modelo: React.FC = () => {
     <AbsoluteFill>
       {/* texto lateral */}
       <div style={{position: 'absolute', left: 110, top: 300}}>
-        <Label delay={28} size={22} color={C.lima}>
+        <Label delay={28} size={22} color={C.acento}>
           PASO 01 · SELECTOR DE MODELO
         </Label>
         <div style={{height: 26}} />
         {f >= MODELO_CLICK ? (
           <>
-            <Kinetic text="OPUS" size={180} mode="slam" delay={MODELO_CLICK + 2} stagger={2} color={C.lima} id="op" />
-            <Kinetic text="5.5" size={180} mode="slam" delay={MODELO_CLICK + 8} stagger={2} color={C.blanco} id="o55" />
+            <Kinetic text="OPUS" size={180} mode="slam" delay={MODELO_CLICK + 2} stagger={2} color={C.acento} id="op" />
+            <Kinetic text="5.5" size={180} mode="slam" delay={MODELO_CLICK + 8} stagger={2} color={C.tinta} id="o55" />
             <div style={{height: 30}} />
-            <Label delay={MODELO_CLICK + 14} size={22} color={C.blanco}>
+            <Label delay={MODELO_CLICK + 14} size={22} color={C.tinta}>
               TRABAJO COMPLEJO
             </Label>
             <Label delay={MODELO_CLICK + 34} size={22} color={C.gris} style={{marginTop: 12}}>
@@ -140,9 +140,9 @@ export const Modelo: React.FC = () => {
                   width: 1012,
                   height: ROW_OPUS.h,
                   borderRadius: 6,
-                  boxShadow: `0 0 0 ${4 * pickT}px ${C.lima}, 0 0 ${80 * flash}px ${C.lima}`,
+                  boxShadow: `0 0 0 ${4 * pickT}px ${C.acento}, 0 0 ${80 * flash}px ${C.acento}`,
                   opacity: picked ? tw(f, [MODELO_CLICK + 40, MODELO_CLICK + 60], [1, 0.0]) : 0,
-                  background: `rgba(212,255,58,${0.18 * flash})`,
+                  background: alpha(C.acento, 0.2 * flash),
                 }}
               />
               {/* anillo en «Esfuerzo · Alto» */}
@@ -154,7 +154,7 @@ export const Modelo: React.FC = () => {
                   width: 170,
                   height: 80,
                   borderRadius: 40,
-                  border: `4px solid ${C.lima}`,
+                  border: `4px solid ${C.acento}`,
                   opacity: tw(f, [138, 146], [0, 1]) * tw(f, [170, 178], [1, 0]),
                   transform: `scale(${lerp(1.4, 1, sp(f, 138, {damping: 12, stiffness: 200}))})`,
                 }}
@@ -168,7 +168,7 @@ export const Modelo: React.FC = () => {
       {flash > 0 ? (
         <AbsoluteFill
           style={{
-            background: `radial-gradient(circle at ${cur.x}px ${cur.y}px, rgba(212,255,58,0.55), rgba(212,255,58,0) 45%)`,
+            background: `radial-gradient(circle at ${cur.x}px ${cur.y}px, ${alpha(C.acento, 0.45)}, ${alpha(C.acento, 0)} 45%)`,
             opacity: flash,
             mixBlendMode: 'screen',
           }}

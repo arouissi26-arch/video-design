@@ -23,7 +23,7 @@ export const Slide: React.FC<{
         height: h,
         borderRadius: radius,
         overflow: 'hidden',
-        boxShadow: shadow ? '0 40px 90px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.10)' : undefined,
+        boxShadow: shadow ? '0 40px 90px rgba(70,44,22,0.38), 0 10px 24px rgba(70,44,22,0.22)' : undefined,
         background: '#05060A',
         ...style,
       }}

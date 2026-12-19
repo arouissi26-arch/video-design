@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {C, F} from '../theme';
+import {alpha, C, F} from '../theme';
 import {Camera, camFocus, Phone, PhoneLayout, toScene} from '../components/Phone';
 import {camSeq, ID} from '../components/camSeq';
 import {Kinetic, Label} from '../components/type';
@@ -81,7 +81,7 @@ export const Itera: React.FC = () => {
                 width: 884,
                 height: 278,
                 borderRadius: 70,
-                border: `6px solid ${C.coral}`,
+                border: `6px solid ${C.ocre}`,
                 opacity: tw(f, [LOOPS[0].ask, LOOPS[0].ask + 6], [0, 1]) * tw(f, [100, 110], [1, 0]),
                 transform: `scale(${lerp(1.12, 1, sp(f, LOOPS[0].ask, {damping: 11, stiffness: 200}))})`,
               }}
@@ -97,17 +97,17 @@ export const Itera: React.FC = () => {
       {/* centro: bucle */}
       <div style={{position: 'absolute', left: 960 + 40, top: 430, width: 160, height: 160, opacity: 1 - finale}}>
         <svg width={160} height={160} viewBox="0 0 160 160" style={{transform: `rotate(${spin}deg)`}}>
-          <circle cx={80} cy={80} r={60} fill="none" stroke={C.lima} strokeWidth={8} strokeDasharray="300 80" strokeLinecap="round" />
-          <polygon points="128,48 146,84 112,80" fill={C.lima} />
+          <circle cx={80} cy={80} r={60} fill="none" stroke={C.acento} strokeWidth={8} strokeDasharray="300 80" strokeLinecap="round" />
+          <polygon points="128,48 146,84 112,80" fill={C.acento} />
         </svg>
-        <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F.display, fontWeight: 900, fontSize: 46, color: C.blanco}}>
+        <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F.display, fontWeight: 900, fontSize: 46, color: C.tinta}}>
           {loopIdx + 1}
         </div>
       </div>
 
       {/* derecha: resultado de cada vuelta */}
       <div style={{position: 'absolute', left: 1240, top: 140, width: 640}}>
-        <Label delay={6} size={22} color={C.coral}>
+        <Label delay={6} size={22} color={C.ocre}>
           {`PASO 05 · ITERACIÓN ${String(loopIdx + 1).padStart(2, '0')}/03`}
         </Label>
         <div style={{height: 18}} />
@@ -118,21 +118,21 @@ export const Itera: React.FC = () => {
               fontWeight: 900,
               fontSize: 64,
               letterSpacing: '-0.04em',
-              color: f >= lp.ask && f < lp.res ? C.coral : 'rgba(244,241,234,0.25)',
+              color: f >= lp.ask && f < lp.res ? C.ocre : alpha(C.tinta, 0.22),
               transform: `scale(${1 + 0.08 * pulse(f, lp.ask + 2, 5)})`,
               transformOrigin: 'left',
             }}
           >
             PEDIR
           </div>
-          <div style={{fontFamily: F.display, fontWeight: 900, fontSize: 64, color: 'rgba(244,241,234,0.25)'}}>›</div>
+          <div style={{fontFamily: F.display, fontWeight: 900, fontSize: 64, color: alpha(C.tinta, 0.22)}}>›</div>
           <div
             style={{
               fontFamily: F.display,
               fontWeight: 900,
               fontSize: 64,
               letterSpacing: '-0.04em',
-              color: f >= lp.res ? C.lima : 'rgba(244,241,234,0.25)',
+              color: f >= lp.res ? C.acento : alpha(C.tinta, 0.22),
               transform: `scale(${1 + 0.08 * pulse(f, lp.res + 2, 5)})`,
               transformOrigin: 'left',
             }}
@@ -183,7 +183,7 @@ export const Itera: React.FC = () => {
       {f >= 236 ? (
         <div style={{position: 'absolute', left: 1230, top: 700}}>
           <Kinetic text="REPITE HASTA" size={64} delay={238} stagger={1} mode="mask" id="rh" />
-          <Kinetic text="QUE TE GUSTE" size={64} delay={242} stagger={1} mode="mask" color={C.coral} id="qg" />
+          <Kinetic text="QUE TE GUSTE" size={64} delay={242} stagger={1} mode="mask" color={C.ocre} id="qg" />
         </div>
       ) : (
         <div style={{position: 'absolute', left: 1240, top: 900, width: 620}}>

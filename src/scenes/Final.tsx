@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {C, F} from '../theme';
+import {alpha, C, F} from '../theme';
 import {useCharX} from '../hooks';
 import {Slide} from '../components/Slide';
 import {Label} from '../components/type';
@@ -10,12 +10,12 @@ import {clamp, E, lerp, sp, tw} from '../util';
 // «IDEA + PROMPT + ITERAR =»: cada palabra golpea en grande sobre un beat y
 // luego vuela a su sitio en la fórmula de arriba.
 const WORDS = [
-  {t: 'IDEA', at: 15, color: C.blanco},
-  {t: '+', at: 30, color: C.lima},
-  {t: 'PROMPT', at: 30, color: C.blanco},
-  {t: '+', at: 45, color: C.lima},
-  {t: 'ITERAR', at: 45, color: C.blanco},
-  {t: '=', at: 60, color: C.coral},
+  {t: 'IDEA', at: 15, color: C.tinta},
+  {t: '+', at: 30, color: C.acento},
+  {t: 'PROMPT', at: 30, color: C.tinta},
+  {t: '+', at: 45, color: C.acento},
+  {t: 'ITERAR', at: 45, color: C.tinta},
+  {t: '=', at: 60, color: C.ocre},
 ];
 export const FINAL_LOGO = 120;
 
@@ -96,21 +96,21 @@ export const Final: React.FC = () => {
         ) : null}
       </AbsoluteFill>
 
-      <Label delay={2} size={22} color={C.lima} style={{position: 'absolute', left: 0, right: 0, top: 96, textAlign: 'center', opacity: tw(f, [12, 16], [1, 0])}}>
+      <Label delay={2} size={22} color={C.acento} style={{position: 'absolute', left: 0, right: 0, top: 96, textAlign: 'center', opacity: tw(f, [12, 16], [1, 0])}}>
         LA FÓRMULA
       </Label>
 
       {/* cierre con el logo */}
       {f >= FINAL_LOGO - 2 ? (
         <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
-          <AbsoluteFill style={{background: 'radial-gradient(ellipse 30% 22% at 50% 50%, rgba(10,10,11,0.85), rgba(10,10,11,0) 100%)'}} />
+          <AbsoluteFill style={{background: `radial-gradient(ellipse 30% 22% at 50% 50%, ${alpha(C.fondo, 0.9)}, ${alpha(C.fondo, 0)} 100%)`}} />
           <div style={{transform: `scale(${tw(f, [FINAL_LOGO, 180], [1.06, 1])})`}}>
             <ClaudeLogo f={f} start={FINAL_LOGO} width={720} />
           </div>
-          <Label delay={FINAL_LOGO + 16} size={22} color={C.blanco} style={{position: 'absolute', top: 540 + 110}}>
+          <Label delay={FINAL_LOGO + 16} size={22} color={C.tinta} style={{position: 'absolute', top: 540 + 110}}>
             HECHO CON CLAUDE + CLAUDE DESIGN
           </Label>
-          <AbsoluteFill style={{background: C.negro, opacity: tw(f, [168, 180], [0, 1])}} />
+          <AbsoluteFill style={{background: C.fondo, opacity: tw(f, [168, 180], [0, 1])}} />
         </AbsoluteFill>
       ) : null}
     </AbsoluteFill>

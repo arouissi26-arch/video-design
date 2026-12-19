@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
-import {C, F} from '../theme';
+import {alpha, C, F} from '../theme';
 import {Camera, camApply, camFocus, nscale, Phone, PhoneLayout, toScene} from '../components/Phone';
 import {camSeq, ID} from '../components/camSeq';
 import {Cursor, cursorPath, magnet} from '../components/Cursor';
@@ -149,7 +149,7 @@ export const Idea: React.FC = () => {
                     height: 99,
                     borderRadius: '50%',
                     transform: `translate(${mag.dx / (cam.z * nscale(L))}px, ${mag.dy / (cam.z * nscale(L))}px) scale(${1 - 0.12 * pulse(f, IDEA_SEND + 2, 4)})`,
-                    boxShadow: `0 0 0 ${6 * mag.k}px rgba(255,90,54,0.6)`,
+                    boxShadow: `0 0 0 ${6 * mag.k}px ${alpha(C.acento, 0.6)}`,
                     overflow: 'hidden',
                   }}
                 >
@@ -173,12 +173,12 @@ export const Idea: React.FC = () => {
 
       {/* anotaciones en tiempo real */}
       <div style={{position: 'absolute', left: 1220, top: 210, width: 620}}>
-        <Label delay={6} size={22} color={C.coral}>
+        <Label delay={6} size={22} color={C.ocre}>
           PASO 02 · EXPLICA TU IDEA
         </Label>
         <div style={{height: 20}} />
         <Kinetic text="CUÉNTALE" size={100} delay={10} stagger={1.5} mode="rise" id="cu" />
-        <Kinetic text="TU IDEA" size={100} delay={16} stagger={1.5} mode="rise" color={C.coral} id="qq" />
+        <Kinetic text="TU IDEA" size={100} delay={16} stagger={1.5} mode="rise" color={C.ocre} id="qq" />
         <div style={{height: 44}} />
         {callouts.map((c, i) => {
           const at = IDEA_TYPE_START + c.at;
@@ -200,15 +200,15 @@ export const Idea: React.FC = () => {
                   fontFamily: F.mono,
                   fontSize: 18,
                   letterSpacing: '0.12em',
-                  color: C.negro,
-                  background: i === 1 ? C.lima : C.blanco,
+                  color: C.fondo,
+                  background: i === 1 ? C.acento : C.tinta,
                   padding: '8px 12px',
                   borderRadius: 4,
                 }}
               >
                 {c.k}
               </div>
-              <div style={{fontFamily: F.mono, fontSize: 22, letterSpacing: '0.06em', color: C.blanco}}>{c.v}</div>
+              <div style={{fontFamily: F.mono, fontSize: 22, letterSpacing: '0.06em', color: C.tinta}}>{c.v}</div>
             </div>
           );
         })}
@@ -225,7 +225,7 @@ export const Idea: React.FC = () => {
             maxWidth: 560,
           }}
         >
-          <span style={{color: C.lima}}>+ TRUCO</span> · Si añades colores, formas y los datos que quieres, el prompt saldrá aún mejor.
+          <span style={{color: C.acento}}>+ TRUCO</span> · Si añades colores, formas y los datos que quieres, el prompt saldrá aún mejor.
         </div>
       </div>
 

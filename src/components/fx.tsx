@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
-import {C} from '../theme';
+import {alpha, C} from '../theme';
 import {clamp, rnd} from '../util';
 
 /** Grano de película animado: 8 texturas de ruido que rotan y se desplazan cada frame. */
@@ -26,7 +26,7 @@ export const Grain: React.FC<{opacity?: number}> = ({opacity = 0.14}) => {
 export const Vignette: React.FC<{strength?: number}> = ({strength = 0.6}) => (
   <AbsoluteFill
     style={{
-      background: `radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,${strength}) 100%)`,
+      background: `radial-gradient(ellipse 75% 70% at 50% 50%, rgba(92,62,34,0) 55%, rgba(92,62,34,${strength}) 100%)`,
       pointerEvents: 'none',
     }}
   />
@@ -41,7 +41,7 @@ export const Grid: React.FC<{opacity: number; offsetX?: number; offsetY?: number
 }) => {
   if (opacity <= 0.001) return null;
   const step = 120;
-  const line = `rgba(244,241,234,${0.07 * opacity})`;
+  const line = alpha(C.tinta, 0.07 * opacity);
   // la cuadrícula aparece barriendo desde el centro hacia fuera
   const r = clamp(reveal) * 140;
   return (
@@ -71,8 +71,8 @@ export const Grid: React.FC<{opacity: number; offsetX?: number; offsetY?: number
               opacity: 0.35 * opacity,
             }}
           >
-            <div style={{position: 'absolute', left: 5.5, top: 0, width: 1, height: 12, background: C.blanco}} />
-            <div style={{position: 'absolute', top: 5.5, left: 0, height: 1, width: 12, background: C.blanco}} />
+            <div style={{position: 'absolute', left: 5.5, top: 0, width: 1, height: 12, background: C.tinta}} />
+            <div style={{position: 'absolute', top: 5.5, left: 0, height: 1, width: 12, background: C.tinta}} />
           </div>
         );
       })}
@@ -120,13 +120,14 @@ export const GlitchWrap: React.FC<{amount: number; seed: number; children: React
     const off = (rnd(seed * 3 + k) - 0.5) * 220 * amount;
     return {y0, h, off};
   });
+  const bg = <AbsoluteFill style={{background: C.fondo}} />;
   const chan = (id: string, m: string) => (
     <filter id={id} colorInterpolationFilters="sRGB">
       <feColorMatrix type="matrix" values={m} />
     </filter>
   );
   return (
-    <AbsoluteFill style={{background: C.negro}}>
+    <AbsoluteFill style={{background: '#000'}}>
       <svg width={0} height={0} style={{position: 'absolute'}}>
         <defs>
           {chan('gR', '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0')}
@@ -134,25 +135,24 @@ export const GlitchWrap: React.FC<{amount: number; seed: number; children: React
           {chan('gB', '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0')}
         </defs>
       </svg>
-      <AbsoluteFill style={{filter: 'url(#gR)', transform: `translateX(${dx}px)`, mixBlendMode: 'screen'}}>{children}</AbsoluteFill>
-      <AbsoluteFill style={{filter: 'url(#gG)', mixBlendMode: 'screen'}}>{children}</AbsoluteFill>
-      <AbsoluteFill style={{filter: 'url(#gB)', transform: `translateX(${-dx}px)`, mixBlendMode: 'screen'}}>{children}</AbsoluteFill>
+      <AbsoluteFill style={{filter: 'url(#gR)', transform: `translateX(${dx}px)`, mixBlendMode: 'screen'}}>{bg}{children}</AbsoluteFill>
+      <AbsoluteFill style={{filter: 'url(#gG)', mixBlendMode: 'screen'}}>{bg}{children}</AbsoluteFill>
+      <AbsoluteFill style={{filter: 'url(#gB)', transform: `translateX(${-dx}px)`, mixBlendMode: 'screen'}}>{bg}{children}</AbsoluteFill>
       {slices.map((s, k) => (
         <AbsoluteFill
           key={k}
           style={{
             clipPath: `inset(${s.y0}% 0 ${Math.max(0, 100 - s.y0 - s.h)}% 0)`,
             transform: `translateX(${s.off}px)`,
-            filter: k % 2 ? 'url(#gR)' : 'url(#gB)',
-            mixBlendMode: 'screen',
           }}
         >
+          {bg}
           {children}
         </AbsoluteFill>
       ))}
       <AbsoluteFill
         style={{
-          background: `repeating-linear-gradient(0deg, rgba(0,0,0,0.25) 0 2px, transparent 2px 4px)`,
+          background: `repeating-linear-gradient(0deg, ${alpha(C.tinta, 0.12)} 0 2px, transparent 2px 4px)`,
           opacity: amount,
         }}
       />

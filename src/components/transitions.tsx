@@ -18,7 +18,7 @@ export const glitchAmount = (g: number) => {
   return a;
 };
 
-const BANDS = [C.lima, C.violeta, C.coral, C.negro];
+const BANDS = [C.acento, C.azul, C.ocre, C.fondo];
 const HALF = 13;
 
 /** Cortinillas diagonales: cuatro franjas que cubren la pantalla y la vuelven a destapar. */
@@ -58,7 +58,7 @@ export const DiagonalWipes: React.FC = () => {
                     fontFamily: F.mono,
                     fontSize: 22,
                     letterSpacing: '0.3em',
-                    color: C.lima,
+                    color: C.acento,
                     opacity: 0.7,
                   }}
                 >
@@ -74,7 +74,7 @@ export const DiagonalWipes: React.FC = () => {
 };
 
 /** Wipe circular desde un punto (normalmente el cursor). p: 0 → 1 cubre la pantalla. */
-export const CircleWipe: React.FC<{origin: P; p: number; color?: string; ring?: boolean}> = ({origin, p, color = C.lima, ring = true}) => {
+export const CircleWipe: React.FC<{origin: P; p: number; color?: string; ring?: boolean}> = ({origin, p, color = C.acento, ring = true}) => {
   if (p <= 0) return null;
   const maxR = Math.hypot(Math.max(origin.x, 1920 - origin.x), Math.max(origin.y, 1080 - origin.y)) + 40;
   const r = maxR * E.expoIn(clamp(p) * 0.92 + 0.08 * clamp(p));
@@ -89,7 +89,7 @@ export const CircleWipe: React.FC<{origin: P; p: number; color?: string; ring?: 
             width: r * 2.16,
             height: r * 2.16,
             borderRadius: '50%',
-            border: `6px solid ${C.coral}`,
+            border: `6px solid ${C.tinta}`,
             opacity: 1 - p * 0.6,
           }}
         />
