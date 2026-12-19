@@ -1,0 +1,30 @@
+{
+  "name": "video-design",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tutorial en Remotion: cómo crear una presentación brutal con Claude y Claude Design",
+  "scripts": {
+    "studio": "remotion studio",
+    "sfx": "python3 scripts/generar_audio.py",
+    "render": "remotion render Tutorial out/tutorial.mp4 --codec=h264 --crf=18",
+    "still": "remotion still Tutorial"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.2.0",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/google-fonts": "^4.0.550",
+    "@remotion/media-utils": "^4.0.550",
+    "@remotion/motion-blur": "^4.0.550",
+    "@remotion/three": "^4.0.550",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "^4.0.550",
+    "three": "^0.178.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@types/three": "^0.178.0",
+    "typescript": "^5.8.3"
+  }
+}
