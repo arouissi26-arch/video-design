@@ -6,8 +6,9 @@
   "scripts": {
     "studio": "remotion studio",
     "sfx": "python3 scripts/generar_audio.py",
-    "render": "remotion render Tutorial out/tutorial.mp4 --codec=h264 --crf=18",
-    "still": "remotion still Tutorial"
+    "render": "remotion render Tutorial out/tutorial-master.mp4 --codec=h264 --crf=18 && npm run comprimir",
+    "still": "remotion still Tutorial",
+    "comprimir": "remotion ffmpeg -y -v error -i out/tutorial-master.mp4 -c:v libx264 -crf 23 -preset slow -pix_fmt yuv420p -movflags +faststart -c:a copy out/tutorial.mp4"
   },
   "dependencies": {
     "@react-three/fiber": "^9.2.0",
